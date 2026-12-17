@@ -14,11 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5']
-        dependencies: [highest]
-        include:
-          - php: '8.3'
-            dependencies: lowest
+        php: ['8.3', '8.4', '8.5', '8.6']
+        dependencies: [lowest, highest]
     name: PHP ${{ matrix.php }} / ${{ matrix.dependencies }}
     steps:
       - uses: actions/checkout@v7
@@ -36,6 +33,8 @@ jobs:
         if: matrix.dependencies == 'highest'
         run: composer update --prefer-stable --prefer-dist --no-interaction
       - run: composer validate --strict
+      - run: composer check-platform-reqs
+      - run: composer audit --locked --no-dev
       - run: composer audit --locked
       - run: composer lint
       - run: composer test
