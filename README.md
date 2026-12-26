@@ -10,7 +10,7 @@
 
 ## Requirements
 
-Version 4 requires PHP 8.3+ and Laravel 13.30+ (within Laravel 13).
+Version 4 requires PHP 8.3+ and Laravel 13.46+ (within Laravel 13) to exclude releases affected by published framework security advisories.
 Laravel 12 and earlier are not supported by this major version.
 
 ## Installing
